@@ -15,7 +15,7 @@ export default function IntroScreen({ onEnter }) {
 
       <div className="intro__content">
         <h1 id="intro-title" className="intro__title">
-          Think beyond the accepted
+          Unlearning the obvious
         </h1>
 
         <button type="button" className="intro__enter" onClick={onEnter}>
