@@ -1,0 +1,25 @@
+.burn {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: #0d0b0b;
+    pointer-events: none;
+    animation: burn-out 1.5s ease forwards;
+}
+
+@keyframes burn-out {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .burn {
+        animation: none;
+        opacity: 0;
+    }
+}

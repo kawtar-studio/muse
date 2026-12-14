@@ -1,6 +1,15 @@
 import { useState } from 'react'
 import IntroScreen from './pages/entrance/IntroScreen'
 import PromptScreen from './pages/entrance/PromptScreen'
+import BurnTransition from './effects/motion/BurnTransition'
+
+function HomePlaceholder() {
+  return (
+    <main>
+      <p>Home coming soon.</p>
+    </main>
+  )
+}
 
 export default function App() {
   const [stage, setStage] = useState('intro')
@@ -12,15 +21,20 @@ export default function App() {
   if (stage === 'prompt') {
     return (
       <PromptScreen
-        onBurn={() => setStage('home')}
+        onBurn={() => setStage('burning')}
         onJustEnter={() => setStage('home')}
       />
     )
   }
 
-  return (
-    <main>
-      <p>Home coming soon.</p>
-    </main>
-  )
+  if (stage === 'burning') {
+    return (
+      <>
+        <HomePlaceholder />
+        <BurnTransition onDone={() => setStage('home')} />
+      </>
+    )
+  }
+
+  return <HomePlaceholder />
 }
