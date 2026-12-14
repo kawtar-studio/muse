@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import IntroScreen from './pages/entrance/IntroScreen'
 import PromptScreen from './pages/entrance/PromptScreen'
-import BurnTransition from './effects/motion/BurnTransition'
+import FireBurn from './effects/webgl/FireBurn'
 
 function HomePlaceholder() {
   return (
-    <main>
+    <main className="home-enter">
       <p>Home coming soon.</p>
     </main>
   )
@@ -18,23 +18,19 @@ export default function App() {
     return <IntroScreen onEnter={() => setStage('prompt')} />
   }
 
-  if (stage === 'prompt') {
-    return (
-      <PromptScreen
-        onBurn={() => setStage('burning')}
-        onJustEnter={() => setStage('home')}
-      />
-    )
+  if (stage === 'home') {
+    return <HomePlaceholder />
   }
 
-  if (stage === 'burning') {
-    return (
-      <>
-        <HomePlaceholder />
-        <BurnTransition onDone={() => setStage('home')} />
-      </>
-    )
-  }
-
-  return <HomePlaceholder />
+  return (
+    <>
+      <div className="stage">
+        <PromptScreen
+          onBurn={() => setStage('burning')}
+          onJustEnter={() => setStage('home')}
+        />
+      </div>
+      {stage === 'burning' && <FireBurn onDone={() => setStage('home')} />}
+    </>
+  )
 }
